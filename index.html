@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffc3d0">
+  <meta name="description" content="A little New Year collection of memories for Pinky.">
+  <title>Eternal Moments — For Pinky</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Itim&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-pink" aria-hidden="true"></div>
+  <div class="ambient ambient-cyan" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#home">E<span>·</span>M <small>for Pinky</small></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#timeline">Memories</a><a href="#gallery">Gallery</a><a href="#letter">Letter</a>
+      <a href="biometric.html">Pinky's profile ↗</a>
+    </nav>
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="เปิดหรือปิดเพลง">♫ <span id="musicLabel">Music</span></button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">A LITTLE NEW YEAR GIFT · 01 JANUARY 2027</p>
+        <h1 class="hero-title reveal">For <em id="recipientName">Pinky</em><br><span class="hero-script">with care, always.</span></h1>
+        <p class="hero-subtitle reveal" id="introText">A tiny place for the moments I don't want to forget.</p>
+        <button class="primary-button reveal" id="beginButton" type="button">Open our little world <span>♡</span></button>
+        <div class="hero-caption">ピンキー と ゾン · A collection of little memories</div>
+      </div>
+      <div class="hero-art" data-parallax="0.12">
+        <div class="hero-frame"><span class="frame-stamp">SPECIAL<br>FOR YOU</span><img src="assets/melody/melody-hearts.png" alt="My Melody with hearts" class="hero-melody"></div>
+        <span class="floating-heart heart-one">♡</span><span class="floating-heart heart-two">✧</span>
+        <img src="assets/melody/melody-small.png" class="melody-sticker hero-sticker" alt="My Melody" />
+      </div>
+      <div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="intro section content-section" id="intro">
+      <div class="section-kicker">01 / OUR LITTLE WORLD</div>
+      <div class="intro-panel reveal">
+        <img src="assets/melody/melody-reading.png" alt="My Melody reading" class="intro-character">
+        <div><p class="eyebrow">A SMALL COLLECTION OF US</p><h2>Not every moment<br>has to be <em>perfect.</em></h2>
+        <p id="introBody">Sometimes, the little things become the memories we keep closest.</p></div>
+      </div>
+      <div class="decorative-note">ゆっくりでいいよ <span>♡</span></div>
+    </section>
+
+    <section class="timeline-section section content-section" id="timeline">
+      <div class="section-kicker">02 / LITTLE MILESTONES</div>
+      <div class="section-heading reveal"><p class="eyebrow">THE WAY WE GOT HERE</p><h2>Five little chapters,<br><em>one lovely story.</em></h2><p class="section-lead">Some moments are small. Some stay with us a little longer.</p></div>
+      <div class="timeline-list" id="timelineList"></div>
+    </section>
+
+    <section class="gallery-section section content-section" id="gallery">
+      <div class="section-kicker">03 / CAPTURED IN TIME</div>
+      <div class="section-heading reveal"><p class="eyebrow">A FEW FRAMES TO KEEP</p><h2>Little pieces of<br><em>our days.</em></h2></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <p class="gallery-note">Tap a photo to see it a little closer. ♡</p>
+    </section>
+
+    <section class="music-section section content-section" id="music">
+      <div class="section-kicker">04 / TWO SIDES, ONE PLAYLIST</div>
+      <div class="section-heading reveal"><p class="eyebrow">MUSIC VS. MUSIC</p><h2>Your song.<br><em>My song.</em></h2><p class="section-lead">Different favourites, same little corner to share them.</p></div>
+      <div class="music-duel">
+        <article class="music-card zon-card reveal">
+          <div class="music-cover cover-zon"><span>♪</span><small>ZON'S PICK</small></div>
+          <p class="music-owner">ゾン · ZON</p><h3 id="zonSongTitle">Your favourite song goes here</h3><p id="zonArtist">Artist name</p>
+          <audio id="zonAudio" preload="none"></audio><button class="play-button" data-audio="zonAudio" type="button">▶ Play Zon’s choice</button>
+        </article>
+        <div class="vs-mark">VS</div>
+        <article class="music-card pinky-card reveal">
+          <div class="music-cover cover-pinky"><span>♡</span><small>PINKY'S PICK</small></div>
+          <p class="music-owner">ピンキー · PINKY</p><h3 id="pinkySongTitle">Pinky's favourite song goes here</h3><p id="pinkyArtist">Artist name</p>
+          <audio id="pinkyAudio" preload="none"></audio><button class="play-button" data-audio="pinkyAudio" type="button">▶ Play Pinky’s choice</button>
+        </article>
+      </div>
+      <p class="music-footnote">Music starts only when you press play. Please add audio files you have permission to use.</p>
+    </section>
+
+    <section class="letter-section section content-section" id="letter">
+      <div class="section-kicker">05 / A NOTE FOR YOU</div>
+      <div class="letter-wrap">
+        <img src="assets/melody/melody-blanket.png" alt="My Melody wrapped in a blanket" class="letter-character">
+        <article class="letter-card reveal">
+          <div class="letter-topline"><span>A LITTLE LETTER</span><span>✿ 2027 ✿</span></div>
+          <p class="letter-date">1 January 2027 · New Year</p>
+          <h2 id="letterHeading">Dear Pinky,</h2>
+          <div class="letter-body" id="letterBody"></div>
+          <p class="letter-signoff" id="signoff">With care,</p><p class="letter-sender" id="senderName">Zon</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="surprise-section section content-section" id="surprise">
+      <div class="surprise-deco"><img src="assets/melody/melody-shopping.png" alt="My Melody with a little bag"></div>
+      <div class="surprise-inner reveal"><p class="eyebrow">THERE'S A LITTLE MORE</p><h2>One more thing<br><em>just for you.</em></h2>
+        <p class="surprise-hint">A tiny wish for the year ahead.</p>
+        <button class="surprise-button" id="surpriseButton" type="button">Open your final surprise <span>✧</span></button>
+        <div class="secret-message" id="secretMessage" aria-live="polite" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-brand">E<span>·</span>M</div><p id="footerText">Made with care, for Pinky.</p><a href="#home">BACK TO THE TOP ↑</a></footer>
+
+  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" id="lightboxClose" aria-label="Close" type="button">×</button><img id="lightboxImage" alt=""><p id="lightboxCaption"></p></dialog>
+</body>
+</html>
