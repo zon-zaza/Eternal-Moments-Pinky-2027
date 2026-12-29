@@ -385,3 +385,101 @@ color:#fff;border:4px solid var(--pink);z-index:2;font-size:1rem}.timeline-item:
         font-size: 9px;
     }
 }
+
+
+/* =====================================
+   PINKY PROFILE - HERO INTERACTION
+===================================== */
+
+.profile-entry {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform 0.65s cubic-bezier(.2,.8,.2,1),
+        filter 0.65s ease;
+}
+
+/* Hover effect */
+.profile-entry:hover {
+    transform: translateY(-10px) scale(1.025);
+    filter: drop-shadow(0 12px 25px rgba(92, 205, 220, .25));
+}
+
+.profile-entry .hero-frame {
+    transition:
+        transform 0.7s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.7s ease;
+}
+
+.profile-entry:hover .hero-frame {
+    transform: rotate(-2deg);
+    box-shadow: 0 0 30px rgba(255,255,255,.55),
+                0 0 45px rgba(115,220,230,.25);
+}
+
+/* Profile hint */
+.profile-hint {
+    display: block;
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: white;
+
+    opacity: 0;
+    transition: all .4s ease;
+}
+
+.profile-entry:hover .profile-hint {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Click animation */
+.profile-entry.is-opening {
+    transform: scale(1.08);
+    filter: brightness(1.15)
+            drop-shadow(0 0 35px rgba(255,255,255,.8));
+}
+
+.profile-entry.is-opening .hero-frame {
+    transform: rotate(3deg) scale(1.04);
+}
+
+/* Fade out page */
+body.profile-transition {
+    animation: profileFadeOut .85s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes profileFadeOut {
+    to {
+        opacity: 0;
+        filter: blur(8px);
+        transform: scale(1.015);
+    }
+}
+
+/* Keyboard accessibility */
+.profile-entry:focus-visible {
+    outline: 2px solid #80dce5;
+    outline-offset: 8px;
+    border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-entry,
+    .profile-entry * {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+

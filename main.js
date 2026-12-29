@@ -126,3 +126,41 @@ envelope.addEventListener("click", toggleEnvelope);
 
 envelopeButton.addEventListener("click", toggleEnvelope);
 
+
+/* =====================================
+   PINKY PROFILE TRANSITION
+===================================== */
+
+const profileEntry = document.getElementById("profileEntry");
+
+if (profileEntry) {
+
+    profileEntry.addEventListener("click", function (event) {
+
+        // Respect reduced motion preferences
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (reduceMotion) return;
+
+        event.preventDefault();
+
+        const destination = this.href;
+
+        // Start image animation
+        this.classList.add("is-opening");
+
+        // Fade entire page
+        setTimeout(() => {
+            document.body.classList.add("profile-transition");
+        }, 300);
+
+        // Navigate
+        setTimeout(() => {
+            window.location.href = destination;
+        }, 1100);
+
+    });
+
+}
