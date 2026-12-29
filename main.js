@@ -42,7 +42,7 @@
 
   const galleryGrid = $('#galleryGrid');
   (config.gallery || []).forEach((item, index) => {
-    const figure = document.createElement('figure'); figure.className = `gallery-card reveal gallery-card-${index + 1}`;
+    const figure = document.createElement('figure'); figure.className = `gallery-card reveal gallery-card-${index + 1}`; figure.style.setProperty('--gallery-index', index + 1);
     const button = document.createElement('button'); button.className = 'gallery-open'; button.type = 'button'; button.setAttribute('aria-label', `Open ${item.caption || 'memory'}`);
     const img = document.createElement('img'); img.src = item.image; img.alt = item.caption || `Memory ${index + 1}`; img.loading = 'lazy';
     const fallback = document.createElement('span'); fallback.className = 'gallery-placeholder'; fallback.textContent = item.placeholder || 'Add your photo';
@@ -90,7 +90,13 @@
   }));
 
   const lightbox = $('#lightbox');
-  function openLightbox(src, caption) { $('#lightboxImage').src = src; $('#lightboxCaption').textContent = caption; lightbox.showModal(); }
+  function openLightbox(src, caption) {
+    const image = $('#lightboxImage');
+    image.src = src;
+    image.alt = caption || 'A captured memory';
+    $('#lightboxCaption').textContent = caption;
+    lightbox.showModal();
+  }
   $('#lightboxClose').addEventListener('click', () => lightbox.close());
   lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
 
