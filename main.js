@@ -106,25 +106,80 @@
 })();
 
 
-const envelope = document.getElementById("envelope");
-const envelopeButton = document.getElementById("envelopeButton");
-const envelopeInstruction = document.getElementById("envelopeInstruction");
 
-function toggleEnvelope() {
-  const isOpen = envelope.classList.toggle("is-open");
+/* ==========================================
+   3D ENVELOPE → EXISTING PERSONAL LETTER
+========================================== */
 
-  envelopeInstruction.textContent = isOpen
-    ? "Your letter is waiting for you ♡"
-    : "Tap the envelope to open ♡";
+(() => {
+  const envelope = document.getElementById("envelope");
+  const envelopeButton = document.getElementById("envelopeButton");
+  const envelopeInstruction = document.getElementById("envelopeInstruction");
+  const letterSection = document.getElementById("letter");
 
-  envelopeButton.textContent = isOpen
-    ? "Close envelope"
-    : "Open your letter ✧";
-}
+  if (!envelope || !envelopeButton || !letterSection) return;
 
-envelope.addEventListener("click", toggleEnvelope);
+  let isOpening = false;
+  let isOpened = false;
 
-envelopeButton.addEventListener("click", toggleEnvelope);
+  // Hide the existing letter until the envelope is opened.
+  letterSection.hidden = true;
+  letterSection.setAttribute("aria-hidden", "true");
+
+  function openEnvelope() {
+    if (isOpening || isOpened) return;
+
+    isOpening = true;
+
+    envelope.classList.add("is-open", "is-opening");
+
+    envelopeButton.disabled = true;
+    envelopeButton.textContent = "Opening your letter... ♡";
+
+    envelopeInstruction.textContent =
+      "A little surprise is waiting for you ♡";
+
+    // Wait for the 3D envelope animation.
+    setTimeout(() => {
+
+      // Reveal the ORIGINAL Personal Letter.
+      letterSection.hidden = false;
+      letterSection.removeAttribute("aria-hidden");
+
+      // Allow the existing reveal and typing observers to work.
+      letterSection.classList.add("letter-unlocked");
+
+      isOpened = true;
+      isOpening = false;
+
+      envelope.classList.remove("is-opening");
+      envelope.classList.add("letter-delivered");
+
+      envelopeButton.disabled = false;
+      envelopeButton.textContent = "Your letter is open ♡";
+
+      envelopeInstruction.textContent =
+        "A little letter, written just for you ♡";
+
+      // Navigate to the original letter section.
+      letterSection.scrollIntoView({
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth",
+        block: "start"
+      });
+
+    }, 1550);
+  }
+
+  // Click the envelope itself.
+  envelope.addEventListener("click", openEnvelope);
+
+  // Click the open button.
+  envelopeButton.addEventListener("click", openEnvelope);
+
+})();
+
 
 
 /* =====================================

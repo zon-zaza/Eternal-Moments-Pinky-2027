@@ -483,3 +483,55 @@ body.profile-transition {
     }
 }
 
+
+/* ==========================================
+   ENVELOPE → PERSONAL LETTER CONNECTION
+========================================== */
+
+/* Keep the original letter hidden before opening */
+.letter-section[hidden] {
+    display: none !important;
+}
+
+/* Existing letter entrance */
+.letter-section.letter-unlocked .letter-card {
+    animation: letterArrival 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes letterArrival {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Delivered envelope */
+.envelope.letter-delivered {
+    cursor: default;
+}
+
+/* Button state */
+.envelope-button:disabled {
+    opacity: .7;
+    cursor: wait;
+    transform: none;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+    .letter-section.letter-unlocked .letter-card {
+        animation-duration: .7s;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .letter-section.letter-unlocked .letter-card {
+        animation: none;
+    }
+}
