@@ -104,3 +104,25 @@
     requestAnimationFrame(() => { document.querySelectorAll('[data-parallax]').forEach(el => { const r = el.getBoundingClientRect(); el.style.transform = `translate3d(0, ${Math.max(-24, Math.min(24, (window.innerHeight / 2 - r.top) * Number(el.dataset.parallax)))}px, 0)`; }); ticking = false; });
   }, { passive: true });
 })();
+
+
+const envelope = document.getElementById("envelope");
+const envelopeButton = document.getElementById("envelopeButton");
+const envelopeInstruction = document.getElementById("envelopeInstruction");
+
+function toggleEnvelope() {
+  const isOpen = envelope.classList.toggle("is-open");
+
+  envelopeInstruction.textContent = isOpen
+    ? "Your letter is waiting for you ♡"
+    : "Tap the envelope to open ♡";
+
+  envelopeButton.textContent = isOpen
+    ? "Close envelope"
+    : "Open your letter ✧";
+}
+
+envelope.addEventListener("click", toggleEnvelope);
+
+envelopeButton.addEventListener("click", toggleEnvelope);
+
