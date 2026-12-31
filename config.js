@@ -34,7 +34,7 @@ window.GREETING_CONFIG = {
     { image: "assets/images/memory-01-lamy.png", caption: "06.11.2026 · A little LAMY surprise", placeholder: "ภาพปากกา LAMY" }
   ],
   music: {
-    zon: { title: "Zon's favourite song", artist: "Artist name", file: "assets/audio/zon-choice.mp3" },
-    pinky: { title: "Pinky's favourite song", artist: "Artist name", file: "assets/audio/pinky-choice.mp3" }
+    zon: { title: "「Michi Teyu Ku」 *ให้เพลงนี้เพราะ เป็นเพลงญี่ปุ่นที่เอง รู้จัก และ ความหมายเพลงเหมาะกับเองดีนะ*", artist: "Fuji Kaze", file: "assets/audio/zon-choice.mp3" },
+    pinky: { title: "「รู้เอง」 *เอาเพลงนี้มาเพราะ ช่วงที่เองมึนๆใส่เรา รุกใส่เราแบบไม่ยั้งมือ ยั้ง chat ยั้งเสียง เอาเพลงนี้มาให้เรา...*", artist: "MEYOU", file: "assets/audio/pinky-choice.mp3" }
   }
 };
